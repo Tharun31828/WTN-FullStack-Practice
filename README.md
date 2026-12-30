@@ -9,7 +9,7 @@ A full-stack **Hospital Management System** implementing all **25 requirements a
 - **Database:** MySQL 8.0+ / 9.2 (`hms_db`, HikariCP pool max 20 connections — plenty for 100–150 users)
 - **File Storage:** Local disk storage (`./uploads/`) with UUID filenames, extension/MIME validation, path-traversal guards, and authenticated downloads
 
-## Simplified Architecture (100–150 Users, Zero Kafka)
+## Simplified Architecture 
 ```
 React JS (:5173)  ──►  Spring Boot Modular Monolith (:8080)  ──►  MySQL (hms_db)
   REST + JWT             • Tomcat 150 threads / HikariCP 20         • InnoDB ACID
@@ -30,7 +30,7 @@ $env:DB_USERNAME="root"
 $env:DB_PASSWORD="your_mysql_password"
 ```
 
-### 2. Start Backend (`http://localhost:8080`)
+### 2. Start Backend (`http://localhost:8081`)
 ```powershell
 .\start-backend.ps1
 ```
