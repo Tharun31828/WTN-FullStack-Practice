@@ -1,0 +1,112 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+  tomcat:
+    threads:
+      max: 150
+      min-spare: 10
+    accept-count: 100
+
+spring:
+  application:
+    name: hospital-management-system
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/hms_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: HmsHikariPool
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+hms:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000}
+
+  jwt:
+    # Override JWT_SECRET in production with a strong 256-bit+ Base64 or hex secret
+    secret: ${JWT_SECRET:HMS-LocalDev-ChangeThisSecret-AtLeast-32-Bytes-Long-Key-2026!}
+    access-token-minutes: ${JWT_ACCESS_MINUTES:120}
+    refresh-token-days: ${JWT_REFRESH_DAYS:7}
+
+  storage:
+    upload-dir: ${HMS_UPLOAD_DIR:./uploads}
+    max-file-size-bytes: 10485760
+
+  billing:
+    tax-rate-percent: ${HMS_TAX_RATE:5.00}
+    currency: ${HMS_CURRENCY:INR}
+    payment-gateway:
+      mode: ${PAYMENT_GATEWAY_MODE:SIMULATED} # SIMULATED | RAZORPAY | STRIPE
+      webhook-secret: ${PAYMENT_WEBHOOK_SECRET:hms-dev-webhook-secret-change-in-prod}
+      razorpay-key-id: ${RAZORPAY_KEY_ID:}
+      razorpay-key-secret: ${RAZORPAY_KEY_SECRET:}
+      stripe-secret-key: ${STRIPE_SECRET_KEY:}
+
+  notifications:
+    email-enabled: ${EMAIL_ENABLED:false}
+    sms-enabled: ${SMS_ENABLED:false}
+    twilio-account-sid: ${TWILIO_ACCOUNT_SID:}
+    twilio-auth-token: ${TWILIO_AUTH_TOKEN:}
+    twilio-from-number: ${TWILIO_FROM_NUMBER:}
+    from-email: ${MAIL_FROM:no-reply@hospital-hms.local}
+
+  pharmacy:
+    expiry-warning-days: ${PHARMACY_EXPIRY_WARNING_DAYS:30}
+
+  seed:
+    enabled: ${HMS_SEED_ENABLED:true}
+
+logging:
+  level:
+    com.hms: INFO
+    org.springframework.security: WARN
