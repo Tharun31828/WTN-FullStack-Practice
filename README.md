@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # MedCore HMS — Hospital Management System
 
 A full-stack **Hospital Management System** implementing all **25 requirements across 8 core modules and 17 functional areas**, intentionally designed as a **simple, clean modular monolith** for **100–150 concurrent users** — with **NO Kafka**, **NO Redis cluster**, **NO microservices**, and **NO S3/MinIO required**.
