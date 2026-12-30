@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: student-management-jpa
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/studentdb
+    username: root
+    password: Hemanth2006@
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8082

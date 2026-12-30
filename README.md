@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MedCore HMS — Hospital Management System
 
 A full-stack **Hospital Management System** implementing all **25 requirements across 8 core modules and 17 functional areas**, intentionally designed as a **simple, clean modular monolith** for **100–150 concurrent users** — with **NO Kafka**, **NO Redis cluster**, **NO microservices**, and **NO S3/MinIO required**.
@@ -105,3 +106,6 @@ The test profile uses H2 in `MODE=MySQL` and verifies RBAC isolation, double-boo
 | HMS-7.2 | Laboratory Management | Upload test results directly to patient records | Multipart upload creates `medical_documents` record |
 | HMS-8.1 | Notifications | Email/SMS alerts for appointments, billing, health | Spring Events + `@Async` + DB outbox + `@Scheduled` reminders/retries |
 | HMS-8.2 | Notifications | Real-time chat between patients & staff | Native STOMP WebSocket (`/ws`) + MySQL history + REST fallback |
+=======
+# WTN-FullStack-Practice
+>>>>>>> 14f2c295432cdac4fb71fa6720cd038325b56058
