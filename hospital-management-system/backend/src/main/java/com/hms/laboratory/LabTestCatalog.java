@@ -25,7 +25,7 @@ public class LabTestCatalog {
     private String name;
 
     @Column(length = 80)
-    private String category; // HEMATOLOGY, BIOCHEMISTRY, RADIOLOGY, MICROBIOLOGY, etc.
+    private String category;
 
     @Column(name = "sample_type", length = 60)
     private String sampleType;
